@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="hgCeyUtpAJscBs4iMAGOwGsks7_qC5PuYllgiBPliyA" />
+  <title>Free Checkout Counter QR Sign SVG Maker</title>
+  <meta name="description" content="Retail checkout counter QR sign SVG blueprint with stand." />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
+    .unit-toggle { display: flex; background: #0f1115; border: 1px solid #2a2f3a; border-radius: 8px; padding: 3px; margin-bottom: 14px; }
+    .unit-toggle button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: transparent; color: #9aa3b2; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .unit-toggle button.active { background: #38bdf8; color: #05131c; }
+    label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 12px 0 4px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 14px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+    .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+    .dl-btn { flex: 1; padding: 12px; border: 0; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-svg { background: #38bdf8; color: #05131c; }
+    .btn-png { background: #22c55e; color: #051a0d; }
+    .note { font-size: 12px; color: #7e8797; margin-top: 12px; line-height: 1.5; }
+    .preview { background: #fff; border-radius: 10px; padding: 20px; min-height: 380px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+    .preview svg { max-width: 100%; max-height: 460px; height: auto; }
+    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Checkout Counter QR Sign SVG Maker</h1>
+    <p class="sub">Generate scannable Wi-Fi guest signs, scan-to-pay QR plaques, and table tent signs. 100% browser-based — no uploads required.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="unit-toggle" role="group" aria-label="Measurement Unit">
+          <button type="button" id="btnMm" class="active">mm</button>
+          <button type="button" id="btnIn">in (inch)</button>
+        </div>
+
+        <label for="style">Sign Style</label>
+        <select id="style">
+          <option value="wifi">Wi-Fi Guest Sign (Auto-Connect QR)</option>
+          <option value="pay" selected>Scan to Pay / Order</option>
+          <option value="table">Table Tent / Menu Plaque</option>
+          <option value="minimal">Minimal QR Only</option>
+        </select>
+
+        <label for="shape">Frame Shape</label>
+        <select id="shape">
+          <option value="rounded" selected>Rounded Rectangle</option>
+          <option value="arch">Arch / Curved Top</option>
+          <option value="badge">Hanging Badge with Hole</option>
+        </select>
+
+        <label for="titleText">Header Title</label>
+        <input id="titleText" type="text" value="SCAN HERE" />
+
+        <label for="field1"><span id="lblF1">Network (SSID)</span></label>
+        <input id="field1" type="text" value="Payment & Review" />
+
+        <label for="field2"><span id="lblF2">Password</span></label>
+        <input id="field2" type="text" value="https://pay.store.com" />
+
+        <label for="width"><span id="lblWidth">Sign Width (mm)</span></label>
+        <input id="width" type="number" step="any" value="110" min="40" />
+
+        <label for="height"><span id="lblHeight">Sign Height (mm)</span></label>
+        <input id="height" type="number" step="any" value="150" min="40" />
+
+        <label class="check-row"><input id="hasBase" type="checkbox" checked /> Include Stand Base Slot (3.2mm)</label>
+
+        <div class="btn-row">
+          <button class="dl-btn btn-svg" id="dlSvg">Download SVG</button>
+          <button class="dl-btn btn-png" id="dlPng">Download PNG</button>
+        </div>
+        <div class="note">Red stroke (#ff0000) = Cut · Black/Blue = Engrave / Print. Sized in exact pt for Glowforge, xTool, LightBurn &amp; Illustrator.</div>
+      </div>
+
+      <div class="card">
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;font-size:12px;line-height:1.8;color:#9aa3b2;"><strong>More QR &amp; Wi-Fi Signs:</strong> <a href="/templates/wifi-guest-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Wi-Fi Guest Network Sign SVG</a> · <a href="/templates/scan-to-pay-qr-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Scan to Pay QR Sign SVG</a> · <a href="/templates/table-tent-menu-qr-sign.html" style="color:#38bdf8;text-decoration:none;">Table Tent Menu QR Sign</a> · <a href="/templates/airbnb-wifi-welcome-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Airbnb Wi-Fi Welcome Sign SVG</a> · <a href="/templates/venmo-qr-code-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Venmo QR Code Sign SVG Maker</a> · <a href="/templates/instagram-follow-qr-sign.html" style="color:#38bdf8;text-decoration:none;">Instagram Follow QR Code Sign SVG</a> · <a href="/templates/restaurant-qr-order-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Restaurant QR Order Sign SVG Maker</a> · <a href="/templates/wifi-password-wood-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Wi-Fi Password Wood Sign SVG Pattern</a> · <a href="/templates/acrylic-qr-sign-stand-svg.html" style="color:#38bdf8;text-decoration:none;">Acrylic QR Sign Stand SVG</a> · <a href="/templates/hotel-guest-wifi-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Hotel Guest Wi-Fi Sign SVG</a> · <a href="/templates/cafe-wifi-sign-svg-free.html" style="color:#38bdf8;text-decoration:none;">Cafe Wi-Fi Table Sign SVG Maker</a> · <a href="/templates/minimalist-qr-code-plaque-svg.html" style="color:#38bdf8;text-decoration:none;">Minimalist QR Code Plaque SVG</a> · <a href="/templates/wedding-wifi-sign-svg-free.html" style="color:#38bdf8;text-decoration:none;">Wedding Wi-Fi & Photo Share Sign SVG</a> · <a href="/templates/tip-jar-qr-code-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Tip Jar QR Code Sign SVG Maker</a> · <a href="/templates/bar-menu-qr-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Bar Menu QR Code Sign SVG</a> · <a href="/templates/wifi-qr-sign-laser-cut-free.html" style="color:#38bdf8;text-decoration:none;">Wi-Fi QR Sign Laser Cut File SVG</a> · <a href="/templates/checkout-qr-sign-svg-maker.html" style="color:#38bdf8;text-decoration:none;">Checkout Counter QR Sign SVG Maker</a> · <a href="/templates/office-guest-wifi-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Office Guest Wi-Fi Sign SVG Maker</a> · <a href="/templates/custom-wi-fi-sign-svg-free.html" style="color:#38bdf8;text-decoration:none;">Custom Wi-Fi Sign SVG Template Maker</a> · <a href="/templates/cashless-payment-qr-sign-svg.html" style="color:#38bdf8;text-decoration:none;">Cashless Payment QR Sign SVG</a></div>
+    <!-- Future AdSense / Gumroad slot -->
+    <div class="monetize-box">
+      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
+        Need 30+ Ready-to-Use QR &amp; Wi-Fi Sign Templates? Or Support This Tool
+      </div>
+      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
+        Save hours designing acrylic stands, table tents, and wall QR signs with editable Adobe Illustrator (.AI) &amp; SVG template packs.
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://kdhorizon20.gumroad.com/l/mkyhsk" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#ff90e8; color:#111; font-weight:700; font-size:14px; text-decoration:none;">
+          Get 30+ AI &amp; SVG Templates ($4.99) &rarr;
+        </a>
+        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
+          Tip via PayPal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MM_PER_IN = 25.4;
+    const MM_TO_PT = 2.83464567;
+    let unit = "mm";
+
+    const styleEl = document.getElementById("style");
+    const shapeEl = document.getElementById("shape");
+    const titleEl = document.getElementById("titleText");
+    const f1El = document.getElementById("field1");
+    const f2El = document.getElementById("field2");
+    const wEl = document.getElementById("width");
+    const hEl = document.getElementById("height");
+    const hasBaseEl = document.getElementById("hasBase");
+    const btnMm = document.getElementById("btnMm");
+    const btnIn = document.getElementById("btnIn");
+    const previewEl = document.getElementById("preview");
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function fitFontSize(text, desiredSize, maxWidth) {
+      const estWidth = Math.max(1, text.length) * desiredSize * 0.56;
+      if (estWidth <= maxWidth) return desiredSize;
+      return Math.max(4.0, (desiredSize * maxWidth) / estWidth);
+    }
+
+    function centeredText(centerX, centerY, fontSize, fontWeight, fill, text) {
+      const baselineY = centerY + fontSize * 0.35;
+      return `<text x="${centerX.toFixed(2)}" y="${baselineY.toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="${fontSize.toFixed(2)}" font-weight="${fontWeight}" fill="${fill}" text-anchor="middle" style="text-anchor:middle;">${escapeXml(text)}</text>`;
+    }
+
+    styleEl.addEventListener("change", () => {
+      const s = styleEl.value;
+      if (s === "wifi") {
+        titleEl.value = "GUEST WI-FI";
+        document.getElementById("lblF1").textContent = "Network (SSID)";
+        document.getElementById("lblF2").textContent = "Password";
+        f1El.value = "Guest_WiFi_5G";
+        f2El.value = "Welcome123";
+      } else if (s === "pay") {
+        titleEl.value = "SCAN TO PAY";
+        document.getElementById("lblF1").textContent = "Merchant Name";
+        document.getElementById("lblF2").textContent = "Payment URL / Link";
+        f1El.value = "Coffee House #1";
+        f2El.value = "https://venmo.com/coffeehouse";
+      } else if (s === "table") {
+        titleEl.value = "TABLE 07";
+        document.getElementById("lblF1").textContent = "Action Text";
+        document.getElementById("lblF2").textContent = "Menu URL";
+        f1El.value = "SCAN FOR MENU";
+        f2El.value = "https://menu.cafe.com/07";
+      } else {
+        titleEl.value = "SCAN ME";
+        document.getElementById("lblF1").textContent = "Description";
+        document.getElementById("lblF2").textContent = "Target URL";
+        f1El.value = "Visit Our Website";
+        f2El.value = "https://example.com";
+      }
+      render();
+    });
+
+    function setUnit(nextUnit) {
+      if (unit === nextUnit) return;
+      const factor = nextUnit === "in" ? (1 / MM_PER_IN) : MM_PER_IN;
+      [wEl, hEl].forEach(el => {
+        const val = parseFloat(el.value);
+        if (!isNaN(val)) el.value = (val * factor).toFixed(nextUnit === "in" ? 2 : 1).replace(/\.0$/, "");
+      });
+      unit = nextUnit;
+      btnMm.classList.toggle("active", unit === "mm");
+      btnIn.classList.toggle("active", unit === "in");
+      document.getElementById("lblWidth").textContent = `Sign Width (${unit === "in" ? "in" : "mm"})`;
+      document.getElementById("lblHeight").textContent = `Sign Height (${unit === "in" ? "in" : "mm"})`;
+      render();
+    }
+
+    btnMm.addEventListener("click", () => setUnit("mm"));
+    btnIn.addEventListener("click", () => setUnit("in"));
+
+    function toMm(val) {
+      const n = parseFloat(val) || 0;
+      return unit === "in" ? n * MM_PER_IN : n;
+    }
+
+    function buildQRPayload(style, f1, f2) {
+      if (style === "wifi") {
+        const ssid = (f1 || "Guest_WiFi").replace(/[;,:\\"]/g, "\\$&");
+        const pass = (f2 || "").replace(/[;,:\\"]/g, "\\$&");
+        return pass ? `WIFI:T:WPA;S:${ssid};P:${pass};;` : `WIFI:T:nopass;S:${ssid};;`;
+      }
+      const raw = (f2 || "https://example.com").trim();
+      return raw.includes("://") || raw.includes("@") ? raw : `https://${raw}`;
+    }
+
+    function buildRealQRMarkup(payload, cx, cy, sizePt) {
+      if (typeof qrcode === "undefined") {
+        return `<rect x="${(cx - sizePt/2).toFixed(2)}" y="${(cy - sizePt/2).toFixed(2)}" width="${sizePt.toFixed(2)}" height="${sizePt.toFixed(2)}" fill="none" stroke="#000" stroke-width="1" />`;
+      }
+      const qr = qrcode(0, "M");
+      qr.addData(payload);
+      qr.make();
+      const count = qr.getModuleCount();
+      const cell = sizePt / count;
+      const startX = cx - sizePt / 2;
+      const startY = cy - sizePt / 2;
+      let d = "";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            const x = (startX + c * cell).toFixed(2);
+            const y = (startY + r * cell).toFixed(2);
+            const s = (cell + 0.05).toFixed(2);
+            d += `M${x} ${y}h${s}v${s}h-${s}z`;
+          }
+        }
+      }
+      return `<path d="${d}" fill="#000000" />`;
+    }
+
+    function buildOuterPath(w, h, shape, hasBase) {
+      const r = 8 * MM_TO_PT;
+      let d = "";
+      let hole = "";
+      if (shape === "arch") {
+        const arcR = w / 2;
+        d = `M 0 ${h.toFixed(2)} L 0 ${arcR.toFixed(2)} A ${arcR.toFixed(2)} ${arcR.toFixed(2)} 0 0 1 ${w.toFixed(2)} ${arcR.toFixed(2)} L ${w.toFixed(2)} ${h.toFixed(2)} Z`;
+      } else if (shape === "badge") {
+        const drop = 12 * MM_TO_PT;
+        d = `M 0 ${(h - r).toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${r.toFixed(2)} ${h.toFixed(2)} L ${(w - r).toFixed(2)} ${h.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${w.toFixed(2)} ${(h - r).toFixed(2)} L ${w.toFixed(2)} ${(r + drop).toFixed(2)} L ${(w * 0.7).toFixed(2)} ${r.toFixed(2)} L ${(w * 0.3).toFixed(2)} ${r.toFixed(2)} L 0 ${(r + drop).toFixed(2)} Z`;
+        hole = `<circle cx="${(w / 2).toFixed(2)}" cy="${(r + 6 * MM_TO_PT).toFixed(2)}" r="${(2.6 * MM_TO_PT).toFixed(2)}" />`;
+      } else {
+        d = `M 0 ${r.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${r.toFixed(2)} 0 L ${(w - r).toFixed(2)} 0 A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${w.toFixed(2)} ${r.toFixed(2)} L ${w.toFixed(2)} ${(h - r).toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${(w - r).toFixed(2)} ${h.toFixed(2)} L ${r.toFixed(2)} ${h.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 0 ${(h - r).toFixed(2)} Z`;
+      }
+      let baseSlot = "";
+      if (hasBase) {
+        const slotW = w * 0.44;
+        const slotH = 3.2 * MM_TO_PT;
+        const bx = (w - slotW) / 2;
+        const by = h - 12 * MM_TO_PT;
+        baseSlot = `<rect x="${bx.toFixed(2)}" y="${by.toFixed(2)}" width="${slotW.toFixed(2)}" height="${slotH.toFixed(2)}" rx="1.4" />`;
+      }
+      return { path: d, hole, base: baseSlot };
+    }
+
+    function buildSVG() {
+      const wMm = Math.max(40, toMm(wEl.value));
+      const hMm = Math.max(40, toMm(hEl.value));
+      const w = wMm * MM_TO_PT;
+      const h = hMm * MM_TO_PT;
+      const pad = 4 * MM_TO_PT;
+      const totalW = w + pad * 2;
+      const totalH = h + pad * 2;
+
+      const title = titleEl.value.toUpperCase();
+      const f1 = f1El.value;
+      const f2 = f2El.value;
+      const shape = shapeEl.value;
+      const hasBase = hasBaseEl.checked;
+      const style = styleEl.value;
+
+      const fOuter = buildOuterPath(w, h, shape, hasBase);
+      const cx = w / 2;
+      const safeMaxW = w * 0.80;
+      const safeTop = shape === "badge" ? 28 * MM_TO_PT : (shape === "arch" ? 24 * MM_TO_PT : 18 * MM_TO_PT);
+      const safeBottom = hasBase ? h - 22 * MM_TO_PT : h - 14 * MM_TO_PT;
+
+      const titleFs = fitFontSize(title, Math.min(w * 0.11, 24), safeMaxW);
+      const titleCY = safeTop + titleFs * 0.4;
+
+      const line1 = style === "wifi" ? `Network: ${f1}` : f1;
+      const line2 = style === "wifi" ? `Password: ${f2}` : f2;
+      const subFs1 = fitFontSize(line1, Math.min(w * 0.055, 13), safeMaxW);
+      const subFs2 = fitFontSize(line2, Math.min(w * 0.050, 12), safeMaxW);
+      const subY2 = safeBottom - subFs2 * 0.5;
+      const subY1 = subY2 - subFs2 * 0.7 - 5 - subFs1 * 0.5;
+
+      const qrTop = titleCY + titleFs * 0.65 + 10;
+      const qrBot = subY1 - subFs1 * 0.65 - 10;
+      const qrSize = Math.max(36, Math.min(w * 0.56, qrBot - qrTop));
+      const qrCY = (qrTop + qrBot) / 2;
+
+      const payload = buildQRPayload(style, f1, f2);
+      const qrMarkup = buildRealQRMarkup(payload, cx, qrCY, qrSize);
+
+      const textLayer = [
+        centeredText(cx, titleCY, titleFs, "bold", "#000000", title),
+        centeredText(cx, subY1, subFs1, "bold", "#111111", line1),
+        centeredText(cx, subY2, subFs2, "normal", "#333333", line2)
+      ].join("\n      ");
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW.toFixed(2)}" height="${totalH.toFixed(2)}" viewBox="0 0 ${totalW.toFixed(2)} ${totalH.toFixed(2)}">
+  <style type="text/css">
+    text { text-anchor: middle; }
+  </style>
+  <g transform="translate(${pad.toFixed(2)}, ${pad.toFixed(2)})">
+    <g id="CUT_LINE" fill="none" stroke="#ff0000" stroke-width="0.85">
+      <path d="${fOuter.path}" />
+      ${fOuter.hole}
+      ${fOuter.base}
+    </g>
+    <g id="QR_CODE">
+      ${qrMarkup}
+    </g>
+    <g id="EDITABLE_TEXT">
+      ${textLayer}
+    </g>
+  </g>
+</svg>`;
+    }
+
+    function render() {
+      previewEl.innerHTML = buildSVG();
+    }
+
+    [shapeEl, titleEl, f1El, f2El, wEl, hEl, hasBaseEl].forEach(el => el.addEventListener("input", render));
+    render();
+
+    document.getElementById("dlSvg").addEventListener("click", () => {
+      const svg = buildSVG();
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const name = titleEl.value.toLowerCase().replace(/[^a-z0-9]/g, "-") || "qr-sign";
+      a.download = `${name}-sign-${Math.round(toMm(wEl.value))}x${Math.round(toMm(hEl.value))}mm.svg`;
+      a.click();
+    });
+
+    document.getElementById("dlPng").addEventListener("click", () => {
+      const svgEl = previewEl.querySelector("svg");
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width * 2;
+        canvas.height = img.height * 2;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(2, 2);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        const name = titleEl.value.toLowerCase().replace(/[^a-z0-9]/g, "-") || "qr-sign";
+        a.download = `${name}-sign-${Math.round(toMm(wEl.value))}x${Math.round(toMm(hEl.value))}mm.png`;
+        a.click();
+      };
+      img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
+    });
+  </script>
+</body>
+</html>
